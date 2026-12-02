@@ -1,0 +1,18 @@
+{
+  "name": "Đức Bà Snap — Studio Di Động",
+  "short_name": "Đức Bà Snap",
+  "description": "Kết nối máy ảnh, làm mịn da & chỉnh màu Nhà Thờ Đức Bà, đẩy khách lựa tim & quét QR tải ảnh ngay",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120d0b",
+  "theme_color": "#120d0b",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
