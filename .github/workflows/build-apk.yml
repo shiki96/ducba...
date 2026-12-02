@@ -1,0 +1,50 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies & prepare Android project
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          cp android-native/root-build.gradle android/build.gradle
+          cp android-native/app-build.gradle android/app/build.gradle
+          cp android-native/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp android-native/*.kt android/app/src/main/java/com/ducbasnap/app/
+          rm -f android/app/src/main/java/com/ducbasnap/app/MainActivity.java
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload DucBa-Snap APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DucBaSnap-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
